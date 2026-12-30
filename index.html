@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Human Factors Engineering — NPTEL Notes (Week 1 · Lecture 01)</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --accent: #b45309;
+      --accent-soft: #fffbeb;
+      --accent-border: #fde68a;
+      --success: #047857;
+      --success-soft: #ecfdf5;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+      --max-w: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Sticky Top Navigation: Course Bar -> Weeks Bar -> Lectures Bar */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Course Title Row */
+    .course-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0 8px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .course-badge {
+      background: var(--primary-dark);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .course-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .course-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .course-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-soft);
+      border-color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* Tier 1: Weeks Navigation */
+    .week-nav-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .nav-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-subtle);
+      flex-shrink: 0;
+      min-width: 62px;
+    }
+
+    .week-list {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .week-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .week-btn:hover {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .week-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .ready-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+
+    .week-btn.active .ready-dot {
+      background: #bbf7d0;
+    }
+
+    /* Tier 2: Lectures Navigation (directly under the Week bar) */
+    .lecture-nav-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0 10px;
+      background: #fafcff;
+    }
+
+    .lecture-list {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .lecture-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      max-width: 194px;
+      transition: all 0.15s ease;
+    }
+
+    .lecture-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+    }
+
+    .lecture-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .lec-num {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .lecture-btn.active .lec-num {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .lec-title-short {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Main Content Container */
+    .container {
+      max-width: var(--max-w);
+      margin: 24px auto 60px;
+      padding: 0 20px;
+    }
+
+    /* Hero / Lecture Header */
+    .lecture-hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .pill.green {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .lecture-hero h1 {
+      margin: 4px 0 10px;
+      font-size: 26px;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .hero-meta-row span strong {
+      color: var(--text);
+    }
+
+    /* Quick Jump Bar */
+    .chapter-jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .jump-chip {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+
+    .jump-chip:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    /* Section Cards */
+    .note-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 165px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-header h2 {
+      margin: 0;
+      font-size: 19px;
+      color: var(--text);
+    }
+
+    .time-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-subtle);
+      background: var(--surface-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .sub-heading {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 16px 0 8px;
+    }
+
+    .sub-heading:first-of-type {
+      margin-top: 4px;
+    }
+
+    ul.points {
+      margin: 6px 0 12px;
+      padding-left: 22px;
+    }
+
+    ul.points li {
+      margin-bottom: 7px;
+      color: var(--text);
+    }
+
+    ul.points li strong {
+      color: #0f172a;
+    }
+
+    ul.sub-points {
+      margin: 6px 0 4px;
+      padding-left: 20px;
+      list-style-type: circle;
+    }
+
+    ul.sub-points li {
+      margin-bottom: 4px;
+      color: var(--text-muted);
+    }
+
+    /* Callouts & Comparison Grids */
+    .callout {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    .callout.amber {
+      background: var(--accent-soft);
+      border-left-color: var(--accent);
+    }
+
+    .callout strong {
+      color: var(--text);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 12px 0;
+    }
+
+    .mini-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .mini-box h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: var(--primary-dark);
+    }
+
+    .mini-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .mini-box li {
+      margin-bottom: 5px;
+      font-size: 14.5px;
+    }
+
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .goal-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .goal-card .goal-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .goal-card h4 {
+      margin: 3px 0 5px;
+      font-size: 15.5px;
+      color: var(--text);
+    }
+
+    .goal-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Timeline Table */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 14px;
+      padding: 10px 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      align-items: start;
+    }
+
+    .timeline-era {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--primary-dark);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      text-align: center;
+    }
+
+    .timeline-body ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .timeline-body li {
+      margin-bottom: 4px;
+      font-size: 14.5px;
+    }
+
+    /* Empty / Upcoming Lecture View */
+    .empty-lecture {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .empty-lecture h2 {
+      margin: 8px 0 10px;
+      font-size: 22px;
+    }
+
+    .empty-lecture p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 18px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-subtle);
+      margin-top: 28px;
+    }
+
+    @media (max-width: 720px) {
+      .lecture-hero {
+        padding: 18px;
+      }
+      .note-card {
+        padding: 18px;
+      }
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .timeline-era {
+        text-align: left;
+        width: fit-content;
+      }
+    }
+
+    @media print {
+      .top-nav, .chapter-jump, .course-actions {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .note-card, .lecture-hero {
+        box-shadow: none;
+        border-color: #cbd5e1;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION: Course -> Week -> Lecture -->
+  <header class="top-nav">
+    <div class="nav-inner">
+      <div class="course-bar">
+        <div class="brand">
+          <span class="course-badge">NPTEL · 110105162</span>
+          <h1 class="course-title">Human Factors Engineering</h1>
+          <span class="course-meta">IIT Kharagpur · Prof. P. K. Ray</span>
+        </div>
+        <div class="course-actions">
+          <a class="btn-ghost" href="https://nptel.ac.in/courses/110105162/lesson/317607" target="_blank" rel="noopener">Open NPTEL Lesson ↗</a>
+          <button class="btn-ghost" type="button" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+
+      <!-- TIER 1: WEEKS -->
+      <nav class="week-nav-wrap" aria-label="Course Weeks">
+        <span class="nav-label">Weeks</span>
+        <div class="week-list" id="weekList"></div>
+      </nav>
+
+      <!-- TIER 2: LECTURES UNDER SELECTED WEEK -->
+      <nav class="lecture-nav-wrap" aria-label="Week Lectures">
+        <span class="nav-label" id="lectureBarLabel">Week 1</span>
+        <div class="lecture-list" id="lectureList"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="mainContent">
+    <!-- Rendered dynamically; Week 1 Lecture 1 notes shown by default -->
+  </main>
+
+  <!-- Hidden template containing Week 1 Lecture 1 Pointer Notes -->
+  <template id="w1-l1-template">
+    <section class="lecture-hero">
+      <div class="breadcrumb">
+        <span class="pill">Week 1 · Introduction to Human Factors Engineering</span>
+        <span class="pill green">Pointer Notes Ready (Easy English)</span>
+      </div>
+      <h1>Lecture 01: Definition, Purpose, and Development of Human Factors and Ergonomics</h1>
+      <div class="hero-meta-row">
+        <span><strong>Speaker:</strong> Prof. P. K. Ray (Dept. of Industrial &amp; Systems Engineering, IIT Kharagpur)</span>
+        <span><strong>Video Length:</strong> ~30 mins</span>
+        <span><strong>Source:</strong> <a href="https://nptel.ac.in/courses/110105162/lesson/317607" target="_blank" rel="noopener">NPTEL Lesson 317607</a> · <a href="https://www.youtube.com/watch?v=Gq6-Ayat2Oo" target="_blank" rel="noopener">YouTube Video</a></span>
+      </div>
+      <div class="chapter-jump">
+        <a class="jump-chip" href="#sec-1">1. Week 1 Plan</a>
+        <a class="jump-chip" href="#sec-2">2. Meaning &amp; Definitions</a>
+        <a class="jump-chip" href="#sec-3">3. Purpose of HFE</a>
+        <a class="jump-chip" href="#sec-4">4. History &amp; Development</a>
+        <a class="jump-chip" href="#sec-5">5. Human-Machine Interface</a>
+        <a class="jump-chip" href="#sec-6">6. Research Areas &amp; Books</a>
+      </div>
+    </section>
+
+    <!-- SECTION 1 -->
+    <article class="note-card" id="sec-1">
+      <div class="card-header">
+        <div class="card-title-wrap">
+          <span class="sec-num">1</span>
+          <h2>Introduction &amp; Plan for Week 1</h2>
+        </div>
+        <span class="time-badge">0:13 – 2:38</span>
+      </div>
+
+      <ul class="points">
+        <li>Every week, we will spend around <strong>2.5 hours</strong> and cover <strong>5 lecture sessions</strong>.</li>
+        <li><strong>Week 1 Topic:</strong> Introduction to Human Factors Engineering (HFE).</li>
+      </ul>
+
+      <div class="sub-heading">What the 5 Lectures of Week 1 Cover</div>
+      <ul class="points">
+        <li><strong>Lecture 1 (Today):</strong> Terms and definitions of HFE, purpose of this subject, and development (history) of human factors and ergonomics.</li>
+        <li><strong>Lecture 2:</strong> Types and components of work systems, how they interact with each other, and how to evaluate them.</li>
+        <li><strong>Lecture 3:</strong> Details of the 3 main components of a work system — <strong>human</strong>, <strong>machine</strong>, and <strong>environment</strong>.</li>
+        <li><strong>Lecture 4:</strong> Modern work systems and the idea of <strong>Fit Man to Job (FMJ)</strong> vs <strong>Fit Job to Man (FJM)</strong>.</li>
+        <li><strong>Lecture 5:</strong> How human factors helps in systems design, engineering, and management.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>4 Things Discussed in Today's Lecture (~30 mins):</strong>
+        (1) Basic concepts of ergonomics &amp; HFE, (2) Brief history of ergonomics, (3) Human-machine interface, and (4) Study &amp; research areas in HFE.
+      </div>
+    </article>
+
+    <!-- SECTION 2 -->
+    <article class="note-card" id="sec-2">
+      <div class="card-header">
+        <div class="card-title-wrap">
+          <span class="sec-num">2</span>
+          <h2>Definition of Human Factors Engineering (HFE)</h2>
+        </div>
+        <span class="time-badge">2:38 – 8:18</span>
+      </div>
+
+      <ul class="points">
+        <li><strong>Same Meaning (Synonyms):</strong> The terms <strong>Human Factors Engineering (HFE)</strong>, <strong>Ergonomics</strong>, <strong>Human Factors</strong>, and <strong>Human Engineering</strong> all mean almost the same thing.</li>
+        <li><strong>Definition 1:</strong> A subject concerned with designing tools, machines, and systems by keeping <strong>human capabilities, limitations, and characteristics</strong> in mind.</li>
+        <li><strong>Definition 2:</strong> Applying human-related information to design tools, machines, systems, tasks, jobs, and environments for <strong>safe, comfortable, and effective human use</strong>.</li>
+        <li><strong>Definition 3:</strong> A science that uses physical and psychological information about humans to design devices, products, or systems for people to use.</li>
+      </ul>
+
+      <div class="callout amber">
+        <strong>Most Simple Definition:</strong> The basic purpose of ergonomics or human factors is <strong>design</strong> — simply put, <strong>"Design for human use."</strong>
+      </div>
+
+      <div class="sub-heading">Focus on Human Beings: Old Way vs Today</div>
+      <ul class="points">
+        <li>Our main focus is the <strong>human being</strong> — what they can do (<strong>capabilities &amp; potential</strong>) and where they have limits (<strong>limitations</strong>).</li>
+        <li>Creating a work system that works well for everyone is a challenging task.</li>
+        <li><strong>Earlier (Old way):</strong> Work systems were designed based only on the <strong>tasks</strong>.</li>
+        <li><strong>Today (Modern way):</strong> Work systems must be designed based on the <strong>capabilities and limitations of humans</strong>.</li>
+      </ul>
+
+      <div class="sub-heading">European "Ergonomics" vs US "Human Factors"</div>
+      <div class="two-col">
+        <div class="mini-box">
+          <h3>Ergonomics (Originated in Europe)</h3>
+          <ul>
+            <li>Sometimes called <strong>European Ergonomics</strong>.</li>
+            <li>Focuses on <strong>work physiology</strong>, <strong>biomechanics</strong>, and <strong>workstation / work system design</strong>.</li>
+            <li>Mainly deals with <strong>"below the neck" activities</strong> (physical body work at the workplace).</li>
+            <li>Started as the <em>Society for Ergonomics</em> in Europe.</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <h3>Human Factors (Originated in US)</h3>
+          <ul>
+            <li>Originated in the <strong>United States</strong>.</li>
+            <li>Focuses on <strong>experimental psychology</strong>, <strong>human performance</strong>, and <strong>system design</strong>.</li>
+            <li>Mainly deals with <strong>"above the neck" activities</strong> (thinking, perception, mental work).</li>
+            <li>Started as the <em>Human Factors Society</em> in the US.</li>
+          </ul>
+        </div>
+      </div>
+
+      <ul class="points">
+        <li><strong>Today Both Merged:</strong> The European society and the US society have come together as one field: <strong>Ergonomics and Human Factors</strong>.</li>
+        <li><strong>Core Sciences Used in HFE:</strong>
+          <ul class="sub-points">
+            <li><strong>Engineering</strong></li>
+            <li><strong>Physiology</strong> (how the body functions)</li>
+            <li><strong>Mechanics</strong> (needed for biomechanical modeling and evaluation)</li>
+            <li><strong>Experimental Psychology</strong> (human behavior and mind)</li>
+            <li><strong>Human Anatomy</strong> (structure of the human body — very important)</li>
+          </ul>
+        </li>
+      </ul>
+    </article>
+
+    <!-- SECTION 3 -->
+    <article class="note-card" id="sec-3">
+      <div class="card-header">
+        <div class="card-title-wrap">
+          <span class="sec-num">3</span>
+          <h2>Purpose of Human Factors Engineering</h2>
+        </div>
+        <span class="time-badge">8:18 – 12:37</span>
+      </div>
+
+      <ul class="points">
+        <li><strong>What an Ergonomist Does:</strong>
+          <ul class="sub-points">
+            <li>First, <strong>identify and check (assess) the problems</strong> faced by humans at the workplace.</li>
+            <li>Define the <strong>workplace and work system</strong> in detail (its components, sub-components, and elements).</li>
+            <li>Specify and design the <strong>interaction and interface</strong> between humans and the other parts of the work system.</li>
+          </ul>
+        </li>
+        <li><strong>Why Interaction &amp; Interface Design Is the Key:</strong>
+          <ul class="sub-points">
+            <li>Even if a machine is fantastic AND the worker is also an excellent performer, you still do not know how they will work together until you put the person on the job.</li>
+            <li>Interaction in design is complex. We need proper tools, techniques, and methods to study how interaction affects human performance.</li>
+          </ul>
+        </li>
+        <li><strong>Main Objective = Design Improvement:</strong>
+          <ul class="sub-points">
+            <li>Even when people think a product's design has reached a <strong>"fully matured"</strong> level, we must still check if humans can use it comfortably and easily.</li>
+            <li>Whatever the design level of a product, process, or system, <strong>there is always scope for improvement</strong> using ergonomic principles.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="callout">
+        <strong>Simple Everyday Examples of Design Taking Time to Improve:</strong><br />
+        • <strong>Pin to Stapler Pin:</strong> The pin was designed in <strong>1834</strong>, and the stapler pin came in <strong>1954</strong> (it took <strong>120 years</strong>!). Even today, from an interaction point of view, we cannot say the stapler pin design is completely final.<br />
+        • <strong>Paper Clip:</strong> The original paper clip was introduced in <strong>1814</strong>, and the present paper clip came in <strong>1934</strong>.
+      </div>
+    </article>
+
+    <!-- SECTION 4 -->
+    <article class="note-card" id="sec-4">
+      <div class="card-header">
+        <div class="card-title-wrap">
+          <span class="sec-num">4</span>
+          <h2>History &amp; Development of Ergonomics and Human Factors</h2>
+        </div>
+        <span class="time-badge">12:37 – 26:44</span>
+      </div>
+
+      <div class="timeline-list">
+        <div class="timeline-item">
+          <div class="timeline-era">Stone Age<br />(2,000–3,000+ yrs ago)</div>
+          <div class="timeline-body">
+            <ul>
+              <li>People used ergonomics <strong>knowingly or unknowingly</strong> when making and using <strong>stone hand tools</strong>.</li>
+              <li>Even those ancient hand tools followed basic ergonomic design principles.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-era">1717<br />(Before Industrial Rev.)</div>
+          <div class="timeline-body">
+            <ul>
+              <li><strong>Ramazzini</strong> wrote a famous book called <strong><em>The Diseases of Workers</em></strong> (before the Industrial Revolution started around 1780).</li>
+              <li>He wrote about workplace dangers (occupational hazards), different jobs, <strong>RMI (Repetitive Motion Injuries)</strong>, <strong>CTD (Cumulative Trauma Disorders)</strong>, body postures, and mental stress ~300 years ago.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-era">1748</div>
+          <div class="timeline-body">
+            <ul>
+              <li><strong>La Mettrie</strong> compared <strong>human capability</strong> and <strong>machine capability</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-era">1857<br />(Term Coined)</div>
+          <div class="timeline-body">
+            <ul>
+              <li>The word <strong>"Ergonomics"</strong> was first used by a Polish gentleman, <strong>Wojciech Jastrzebowski</strong>, in <strong>1857</strong>.</li>
+              <li>It comes from two Greek words: <strong><em>ergon</em> = work</strong> and <strong><em>nomos</em> = laws</strong> (laws of work). Some people also link it with economics.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-era">Scientific Mgmt<br />(F. W. Taylor)</div>
+          <div class="timeline-body">
+            <ul>
+              <li><strong>F. W. Taylor</strong> (Father of Scientific Management) said: <em>"In the past, the man has been first; today, the system has become first."</em></li>
+              <li>This means we must focus on humans while designing, and at the same time take care of the <strong>quality of the work system</strong>.</li>
+              <li><strong>Human-centred design idea:</strong> Give <strong>interesting tasks to humans</strong>, and give <strong>repetitive tasks to machines</strong>.</li>
+              <li><strong>Time &amp; Motion Study vs Ergonomics:</strong> Time and motion study only measures a job in <em>time units</em> (which has many limits). Ergonomics asks: <strong>What is the physiological cost of the job</strong> to the worker?</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-era">1950s (Europe)<br />Industrial Growth</div>
+          <div class="timeline-body">
+            <ul>
+              <li>Industrial applications grew: work physiology, biomechanical modeling, and <strong>anthropometry</strong> (body measurements) for workstation design.</li>
+              <li>Focus on worker health, fitness, physical work capacity, and how health affects manufacturing performance.</li>
+              <li>Ergonomic principles apply <strong>everywhere</strong> — even in heavy machinery, underground mining, manufacturing, and service industries.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-era">WWII &amp; Korean War<br />(Military Cases)</div>
+          <div class="timeline-body">
+            <ul>
+              <li>Many airplane accidents happened because of <strong>human error</strong>.</li>
+              <li>During the <strong>Korean War</strong>, <strong>95% of airplane accidents happened during training</strong>, not in actual combat!</li>
+              <li><strong>Main reason:</strong> Poor cockpit and interface design forced pilots to make mistakes.</li>
+              <li><strong>Big lesson:</strong> A key goal of ergonomics is to <strong>reduce and control human error</strong>, and protect human health and fitness even in extreme situations.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-era">1960s–1980s+<br />Civilian &amp; Computers</div>
+          <div class="timeline-body">
+            <ul>
+              <li><strong>US civilian examples:</strong> Federal Highway Administration, <strong>NASA</strong>, Traffic Safety Administration, underground mining (face drilling), <strong>NIOSH</strong> (National Institute for Occupational Safety and Health), nuclear power plants, and 1960s companies like <strong>Eastman-Kodak</strong> and <strong>IBM</strong>, plus consumer products &amp; software.</li>
+              <li><strong>Since 1980s (Computers):</strong> Computers entered almost every workplace, creating <strong>high-tech workplaces</strong>.</li>
+              <li>New technology solves old problems, <em>but creates new problems</em> (for example, problems faced at computer workstations). HFE gives flexible design and continuous improvement.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-heading">Body + Mind Fit &amp; Modern Workplace Problems</div>
+      <ul class="points">
+        <li><strong>Both Body and Mind Must Fit the Job:</strong> Earlier, nobody cared about the mind part. Today, both your <strong>body</strong> and your <strong>mind</strong> must fit with the job.</li>
+        <li><strong>Why This Matters:</strong> When body and mind fit well, workers feel <strong>self-motivated (intrinsically motivated)</strong> and get the highest <strong>job satisfaction</strong>. This makes the workplace sustainable and builds a true <strong>human organization</strong>.</li>
+        <li><strong>Problems of Fast Industrialization Today:</strong> When systems ignore ergonomics, even young workers face <strong>MSDs (Musculoskeletal Disorders)</strong>, industrial injuries, poor health, and severe work stress.</li>
+        <li>Ergonomics must care for people doing all kinds of jobs at <strong>all levels of society</strong>, and aim for the <strong>best possible interface</strong>.</li>
+      </ul>
+    </article>
+
+    <!-- SECTION 5 -->
+    <article class="note-card" id="sec-5">
+      <div class="card-header">
+        <div class="card-title-wrap">
+          <span class="sec-num">5</span>
+          <h2>Human-Machine Interface: Examples &amp; 4 Goals</h2>
+        </div>
+        <span class="time-badge">26:44 – 28:19</span>
+      </div>
+
+      <div class="sub-heading">Common Examples of Human-Machine Interface</div>
+      <ul class="points">
+        <li>An operator running a <strong>machine tool</strong>.</li>
+        <li>An operator sitting in a cabin running an <strong>EOT crane</strong> (overhead crane).</li>
+        <li>An operator using a <strong>drill machine</strong>.</li>
+        <li><strong>Face drilling</strong> in underground mining.</li>
+        <li>People working at <strong>computer workstations</strong>.</li>
+        <li><em>In short:</em> Wherever you look in any work system, you are looking at an <strong>interface</strong>.</li>
+      </ul>
+
+      <div class="sub-heading">4 Goals While Designing an Interface</div>
+      <div class="goals-grid">
+        <div class="goal-card">
+          <div class="goal-num">Goal 1</div>
+          <h4>Convenience</h4>
+          <p>The working method, product, or machine must be easy and convenient to use.</p>
+        </div>
+        <div class="goal-card">
+          <div class="goal-num">Goal 2</div>
+          <h4>Comfort</h4>
+          <p>The worker must feel physical and mental comfort while doing the task.</p>
+        </div>
+        <div class="goal-card">
+          <div class="goal-num">Goal 3</div>
+          <h4>Safety</h4>
+          <p>The workplace and equipment must keep the worker safe from injury.</p>
+        </div>
+        <div class="goal-card">
+          <div class="goal-num">Goal 4</div>
+          <h4>Job Satisfaction</h4>
+          <p>Highest job satisfaction leads to excellent human performance.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- SECTION 6 -->
+    <article class="note-card" id="sec-6">
+      <div class="card-header">
+        <div class="card-title-wrap">
+          <span class="sec-num">6</span>
+          <h2>Study &amp; Research Areas in HFE + Textbooks</h2>
+        </div>
+        <span class="time-badge">28:19 – 29:58</span>
+      </div>
+
+      <div class="sub-heading">10 Important Study &amp; Research Areas in HFE</div>
+      <div class="two-col">
+        <div class="mini-box">
+          <ul>
+            <li><strong>1. Human-Computer Interface (HCI)</strong></li>
+            <li><strong>2. Physical Work Environment</strong> (light, heat, noise, etc.)</li>
+            <li><strong>3. Control Room Design</strong> of process plants</li>
+            <li><strong>4. Interface Design of FMS</strong> (Flexible Manufacturing Systems) &amp; high-tech systems</li>
+            <li><strong>5. Human Errors and Reliability</strong></li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <ul>
+            <li><strong>6. Development of Appropriate Technology</strong></li>
+            <li><strong>7. Work Organization Design</strong> (like shift schedules with good interfaces)</li>
+            <li><strong>8. MSDs &amp; Repetitive Motion Injuries (RMIs)</strong></li>
+            <li><strong>9. Job / Task Design and Occupational Health</strong></li>
+            <li><strong>10. Operational &amp; Financial Performance</strong> (Ergonomic Performance Systems)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sub-heading">Recommended Textbooks (Read at least one)</div>
+      <ul class="points">
+        <li><strong>Sanders and McCormick</strong></li>
+        <li><strong>Bridger</strong></li>
+        <li><strong>Helander</strong></li>
+      </ul>
+
+      <div class="callout">
+        <strong>Next Lecture Preview (Lecture 02):</strong> We will study the details of <strong>work systems</strong> — their types, components, interactions, and evaluations.
+      </div>
+    </article>
+  </template>
+
+  <p class="footer-note">
+    Course: NPTEL Human Factors Engineering (110105162) · Pointer notes prepared directly from Prof. P. K. Ray's Lecture 01 voice-over in easy English.
+  </p>
+
+  <script>
+    const COURSE_WEEKS = [
+      {
+        week: 1,
+        label: "Week 1",
+        lectures: [
+          { num: 1, title: "Definition, purpose, and development of Human Factors and Ergonomics", lessonId: 317607, hasNotes: true },
+          { num: 2, title: "Types and components of worksystems, their interactions and evaluations", lessonId: 317608 },
+          { num: 3, title: "Human components, machine components and environment components of worksystems", lessonId: 317609 },
+          { num: 4, title: "Modern worksystems, FMJ vs FJM", lessonId: 317610 },
+          { num: 5, title: "Contribution of human factors in systems design, engineering and management", lessonId: 317611 }
+        ]
+      },
+      {
+        week: 2,
+        label: "Week 2",
+        lectures: [
+          { num: 6, title: "Anthropometry in product/process design, measuring human dimensions, anthropometric design motto", lessonId: 317612 },
+          { num: 7, title: "Types of anthropometric data, principles of applied anthropometry", lessonId: 317613 },
+          { num: 8, title: "Examples of anthropometric design, numerical exercises", lessonId: 317614 },
+          { num: 9, title: "Working Posture Analysis, Postural Triangle, Design for Seated and Standing Workers - Part I", lessonId: 317615 },
+          { num: 10, title: "Working Posture Analysis, Postural Triangle, Design for Seated and Standing Workers - Part II", lessonId: 317616 }
+        ]
+      },
+      {
+        week: 3,
+        label: "Week 3",
+        lectures: [
+          { num: 11, title: "Metabolism during work, Aerobic and anaerobic work, oxygen uptake", lessonId: 317617 },
+          { num: 12, title: "Physical work capacity and energy expenditure, Individual differences, Relative work load, Measurement of workload", lessonId: 317618 },
+          { num: 13, title: "Measurement of energy expenditure, Subjective measures of physical effort, Borg RPE scale, Factors affecting work capacity", lessonId: 317619 },
+          { num: 14, title: "Ergonomic evaluation of various operations in agriculture, construction and manufacturing industry - I", lessonId: 317620 },
+          { num: 15, title: "Ergonomic evaluation of various operations in agriculture, construction and manufacturing industry - II", lessonId: 317621 }
+        ]
+      },
+      {
+        week: 4,
+        label: "Week 4",
+        lectures: [
+          { num: 16, title: "Types of Injury Problems in Manual Handling Tasks, Types of Activities and Body Movements", lessonId: 354137 },
+          { num: 17, title: "Biomechanical Modelling and Analysis of Manual Lifting", lessonId: 354138 },
+          { num: 18, title: "Definitions and Standards of Lifting: NIOSH Lifting Equation", lessonId: 354139 },
+          { num: 19, title: "EC Guidelines, UK Health and Safety Commission Guidelines", lessonId: 354140 },
+          { num: 20, title: "Use of Material Handling Aids, Types of Material Handling Devices, Numerical Problems", lessonId: 354141 }
+        ]
+      },
+      {
+        week: 5,
+        label: "Week 5",
+        lectures: [
+          { num: 21, title: "Ergonomic Problems in Computer Workstations, Design Elements of Computer Workstation", lessonId: 354172 },
+          { num: 22, title: "Specifications of Computer Workstation Design Elements", lessonId: 354173 },
+          { num: 23, title: "Methods to Reduce Glare/Reflection on Screen", lessonId: 354174 },
+          { num: 24, title: "Design of Human-Computer Interaction", lessonId: 354175 },
+          { num: 25, title: "Evolution of Technology in Computer Screen, Numerical Problems", lessonId: 354176 }
+        ]
+      },
+      {
+        week: 6,
+        label: "Week 6",
+        lectures: [
+          { num: 26, title: "Work Postures and Related Complaints, Work Postures for Different Tasks, Task Analysis", lessonId: 384646 },
+          { num: 27, title: "Power Law of Practice, Learning Curve, Numerical Problems", lessonId: 384647 },
+          { num: 28, title: "Work Posture Assessment, Rapid Entire Body Assessment (REBA), MSDs/RMIs", lessonId: 384648 },
+          { num: 29, title: "Hand tool design: Fitting the task, user and hand, Usage of hand tools and types of injuries and their prevention", lessonId: 384649 },
+          { num: 30, title: "Design guidelines for hand tools", lessonId: 384650 }
+        ]
+      },
+      {
+        week: 7,
+        label: "Week 7",
+        lectures: [
+          { num: 31, title: "Environment Component in Worksystems, Ergonomic Design of Physical Environment: Basic Issues", lessonId: 384651 },
+          { num: 32, title: "Ergonomic Design Framework for Environment, Importance of Illumination System and Visual Environment", lessonId: 384652 },
+          { num: 33, title: "Measurement of Illuminance, Luminance, and Contrast", lessonId: 384653 },
+          { num: 34, title: "Measures of Contrast, Contrast Ratio under Different Work Situations", lessonId: 384654 },
+          { num: 35, title: "Direct and Indirect Glare or Reflection, Illumination for Inspection and Quality Control Activities", lessonId: 384655 }
+        ]
+      },
+      {
+        week: 8,
+        label: "Week 8",
+        lectures: [
+          { num: 36, title: "Problem of Heat Stress at Workplaces, Thermoregulation Process, Acclimation and Acclimatization", lessonId: 384656 },
+          { num: 37, title: "Thermal Balance Equation and Heat Stress", lessonId: 384657 },
+          { num: 38, title: "Quality of Thermal Environment, Evaluation of Thermal Environment", lessonId: 384658 },
+          { num: 39, title: "Whole Body Vibration and Sources of Vibration Discomfort", lessonId: 384659 },
+          { num: 40, title: "Hand-arm Vibration", lessonId: 384660 }
+        ]
+      },
+      {
+        week: 9,
+        label: "Week 9",
+        lectures: [
+          { num: 41, title: "Auditory Environment and Human Performance, Measurement of Sound and Noise Exposure, Numerical Problem", lessonId: 384661 },
+          { num: 42, title: "Noise Exposure and Hearing Loss, Noise Analysis and Noise Reduction using Engineering Measures at Manufacturing Plants", lessonId: 384662 },
+          { num: 43, title: "Effects of Noise on Performance, Broadbent and Poulton Theories, Interference of Noise with Spoken Communication: PNC Curves and PSIL, Numerical Problem", lessonId: 384663 },
+          { num: 44, title: "Octave bands and examples", lessonId: 384664 },
+          { num: 45, title: "Ergonomic design of auditory environment in different workplaces", lessonId: 384665 }
+        ]
+      },
+      {
+        week: 10,
+        label: "Week 10",
+        lectures: [
+          { num: 46, title: "Concepts of Design for Manufacturing (DFM), Design for Assembly (DHA), and Design for Automation (DFA) and their Application; Ergonomic Design Principles", lessonId: 384666 },
+          { num: 47, title: "Product Design Assessment and Important Measures, Manual Assembly Design Efficiency: Use of Boothroyd Technique", lessonId: 384667 },
+          { num: 48, title: "Assembly Time Determination with PMTS Methods, Human Factors Principles in DHA", lessonId: 384668 },
+          { num: 49, title: "Maintenance in Manufacturing/Production System - Important Ergonomic Design Issues: Part-I", lessonId: 384669 },
+          { num: 50, title: "Maintenance in Manufacturing/Production System - Important Ergonomic Design Issues: Part-II; Job Design and Job Satisfaction", lessonId: 384670 }
+        ]
+      },
+      {
+        week: 11,
+        label: "Week 11",
+        lectures: [
+          { num: 51, title: "Definition of Shift Work, Problems with Shift Work, Effect on Circadian Rhythms", lessonId: 384671 },
+          { num: 52, title: "Problems of shift workers, Shift Work and Human Performance", lessonId: 384672 },
+          { num: 53, title: "Recommended Shift Work Schedules", lessonId: 384673 },
+          { num: 54, title: "Major Ergonomic Issues and Problems in Shift Work Design: Part-1", lessonId: 384674 },
+          { num: 55, title: "Major Ergonomic Issues and Problems in Shift Work Design: Part-2", lessonId: 384675 }
+        ]
+      },
+      {
+        week: 12,
+        label: "Week 12",
+        lectures: [
+          { num: 56, title: "Concepts of Ergonomic Performance and its Indicators", lessonId: 384676 },
+          { num: 57, title: "EPI Assessment Tool Development", lessonId: 384677 },
+          { num: 58, title: "Factors and their level of assessment", lessonId: 384678 },
+          { num: 59, title: "Application of EPI Model in Different Worksystems", lessonId: 384679 },
+          { num: 60, title: "Epilogue", lessonId: 384680 }
+        ]
+      }
+    ];
+
+    let activeWeek = 1;
+    let activeLectureNum = 1;
+
+    const weekListEl = document.getElementById("weekList");
+    const lectureListEl = document.getElementById("lectureList");
+    const lectureBarLabelEl = document.getElementById("lectureBarLabel");
+    const mainContentEl = document.getElementById("mainContent");
+    const w1L1Template = document.getElementById("w1-l1-template");
+
+    function renderWeeks() {
+      weekListEl.innerHTML = "";
+      COURSE_WEEKS.forEach((wk) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "week-btn" + (wk.week === activeWeek ? " active" : "");
+        btn.setAttribute("aria-pressed", wk.week === activeWeek ? "true" : "false");
+
+        const hasReady = wk.lectures.some((l) => l.hasNotes);
+        btn.innerHTML = `${hasReady ? '<span class="ready-dot" title="Notes available"></span>' : ""}${wk.label}`;
+
+        btn.addEventListener("click", () => {
+          activeWeek = wk.week;
+          activeLectureNum = wk.lectures[0].num;
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        weekListEl.appendChild(btn);
+      });
+    }
+
+    function renderLectures() {
+      const weekData = COURSE_WEEKS.find((w) => w.week === activeWeek);
+      lectureBarLabelEl.textContent = weekData.label;
+      lectureListEl.innerHTML = "";
+
+      weekData.lectures.forEach((lec) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lecture-btn" + (lec.num === activeLectureNum ? " active" : "");
+        btn.title = `Lecture ${String(lec.num).padStart(2, "0")}: ${lec.title}`;
+
+        const numTag = `<span class="lec-num">L${String(lec.num).padStart(2, "0")}</span>`;
+        const dot = lec.hasNotes ? '<span class="ready-dot" title="Notes available"></span>' : "";
+        btn.innerHTML = `${numTag}${dot}<span class="lec-title-short">${lec.title}</span>`;
+
+        btn.addEventListener("click", () => {
+          activeLectureNum = lec.num;
+          renderLectures();
+          renderMain();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        lectureListEl.appendChild(btn);
+      });
+    }
+
+    function renderMain() {
+      const weekData = COURSE_WEEKS.find((w) => w.week === activeWeek);
+      const lec = weekData.lectures.find((l) => l.num === activeLectureNum);
+      mainContentEl.innerHTML = "";
+
+      if (lec.hasNotes && activeWeek === 1 && lec.num === 1) {
+        mainContentEl.appendChild(w1L1Template.content.cloneNode(true));
+        return;
+      }
+
+      const emptyBox = document.createElement("section");
+      emptyBox.className = "empty-lecture";
+      const lecNumPadded = String(lec.num).padStart(2, "0");
+      emptyBox.innerHTML = `
+        <span class="pill">${weekData.label} · Lecture ${lecNumPadded}</span>
+        <h2>Lecture ${lecNumPadded}: ${lec.title}</h2>
+        <p>Pointer notes for this lecture have not been added yet. Right now, full easy-English pointer notes are ready for <strong>Week 1 · Lecture 01</strong>.</p>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button type="button" class="btn-primary" id="jumpToW1L1">Go to Week 1 · Lecture 01 Notes</button>
+          <a class="btn-ghost" href="https://nptel.ac.in/courses/110105162/lesson/${lec.lessonId}" target="_blank" rel="noopener">View on NPTEL ↗</a>
+        </div>
+      `;
+      mainContentEl.appendChild(emptyBox);
+      document.getElementById("jumpToW1L1").addEventListener("click", () => {
+        activeWeek = 1;
+        activeLectureNum = 1;
+        renderAll();
+      });
+    }
+
+    function renderAll() {
+      renderWeeks();
+      renderLectures();
+      renderMain();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
